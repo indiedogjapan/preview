@@ -1,0 +1,23 @@
+:root{--y:#f7c531;--k:#161412;--c:#fffaf0;--r:#e8452c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#111;font-family:"Hiragino Sans","Noto Sans JP",sans-serif;color:var(--k);overflow:hidden}
+.en{font-family:"Archivo",sans-serif}
+/* 犬：耳がぴくっと動く、まばたき、小さくうなずく */
+.dg .ear{transform-box:fill-box;transform-origin:50% 100%;animation:ear 7s infinite}.dg .ear.r{animation-delay:.12s}
+@keyframes ear{0%,86%,100%{transform:none}89%{transform:rotate(-9deg)}93%{transform:rotate(5deg)}}
+.dg .eye{transform-box:fill-box;transform-origin:50% 50%;animation:blink 5s infinite}
+@keyframes blink{0%,94%,100%{transform:none}96%{transform:scaleY(.1)}}
+.dg{animation:nod 3s ease-in-out infinite}@keyframes nod{50%{transform:translateY(5px) rotate(-2deg)}}
+/* ON AIR の灯りと音量のメーター */
+.onair{display:inline-flex;align-items:center;gap:10px;font-family:"Archivo";font-weight:900;letter-spacing:.14em}
+.onair i{width:.7em;height:.7em;border-radius:50%;background:var(--r);animation:lamp 1.6s infinite}@keyframes lamp{50%{opacity:.25}}
+.vu{display:inline-flex;align-items:flex-end;gap:5px;height:1.2em}
+.vu b{width:7px;background:currentColor;border-radius:2px;animation:vu 1s ease-in-out infinite alternate}
+.vu b:nth-child(1){animation-duration:.52s}.vu b:nth-child(2){animation-duration:.83s}.vu b:nth-child(3){animation-duration:.61s}.vu b:nth-child(4){animation-duration:.97s}.vu b:nth-child(5){animation-duration:.7s}
+@keyframes vu{from{height:18%}to{height:100%}}
+/* 犬の吹き出し：黒地に黄色の文字、犬の側にしっぽ */
+.bubble{position:relative;background:var(--k);color:var(--y);border-radius:28px;padding:22px 28px;font-family:"Archivo";font-weight:800;line-height:1.2}
+.bubble::before{content:"";position:absolute;left:-22px;top:38px;border:14px solid transparent;border-right-color:var(--k);border-left:0}
+.bubble small{display:block;font-family:"Hiragino Sans","Noto Sans JP",sans-serif;font-weight:600;color:var(--c);margin-top:.5em;line-height:1.45;opacity:0;transition:opacity .6s}
+.cur::after{content:"";display:inline-block;width:.08em;height:.9em;background:currentColor;margin-left:.06em;vertical-align:-.08em;animation:lamp .8s steps(1) infinite}
+.pop{animation:pop .45s cubic-bezier(.2,1.2,.3,1)}@keyframes pop{from{opacity:0;transform:scale(.9) translateY(20px)}to{opacity:1;transform:none}}

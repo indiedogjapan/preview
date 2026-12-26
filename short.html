@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin"><title>INDIEDOG JAPAN ショートの下見</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="common.css">
+<style>
+/* 縦 1080×1920、約60秒で1周。置けない範囲（上11%・下17%・右のボタン列）には文字を置かない。
+   流れ：①出だしの合図（犬）→ ②映像を大きく＋犬の一言 → ③映像が横長に縮み、情報の一覧 → ④映像を大きく＋字幕＋犬 → ⑤情報の続き → ⑥締め */
+#stage{width:1080px;height:1920px;position:absolute;transform-origin:0 0;background:var(--y);overflow:hidden}
+.win{position:absolute;left:40px;top:216px;width:1000px;height:1010px;border:12px solid var(--k);background:var(--k);overflow:hidden;transition:height .7s cubic-bezier(.6,0,.2,1),top .7s cubic-bezier(.6,0,.2,1)}
+.win iframe{position:absolute;top:0;left:50%;height:100%;aspect-ratio:16/9;transform:translateX(-50%);border:0;animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(-50%) scale(1)}to{transform:translateX(-47%) scale(1.1)}}
+.info .win{top:452px;height:563px}.info .win iframe{animation:none}
+.tag{position:absolute;left:76px;top:252px;background:var(--y);border:8px solid var(--k);border-radius:20px;padding:10px 20px;font-family:"Archivo";font-weight:900;font-size:36px;max-width:780px;transition:opacity .3s}
+.tag small{display:block;font-family:inherit;font-weight:700;font-size:24px}
+.subt{position:absolute;left:150px;right:150px;top:1080px;text-align:center;font-family:"Archivo";font-weight:800;font-size:40px;line-height:1.2;color:#fff;text-shadow:0 3px 0 #000,0 0 14px #000;opacity:0;transition:opacity .4s}
+.subt small{display:block;font-weight:600;font-size:22px;opacity:.85;margin-top:4px}
+.lyr .subt{opacity:1}
+.lab{position:absolute;left:52px;right:170px;top:1244px;display:flex;justify-content:space-between;align-items:center;font-size:26px;transition:top .7s cubic-bezier(.6,0,.2,1)}
+.lab .wm{font-family:"Archivo";font-weight:900;font-stretch:78%;font-size:30px}
+.info .lab{top:1500px}
+/* 犬と吹き出し（説明だけを話す） */
+.talk{position:absolute;left:52px;right:170px;top:1300px;display:flex;align-items:flex-start;gap:30px;transition:opacity .4s}
+.talk [data-dog]{width:130px;height:130px;flex:none}
+.talk .bubble{font-size:40px;min-height:150px;flex:1}.talk .bubble small{font-size:25px}
+.info .talk{opacity:0}.info .tag{opacity:0}
+/* 情報の一覧（犬は話さない） */
+.panel{position:absolute;left:52px;right:52px;top:236px;opacity:0;transition:opacity .5s .3s;pointer-events:none}
+.rows{position:absolute;left:52px;right:170px;top:1040px}
+.info .panel{opacity:1}
+.ro{font-family:"Archivo";font-weight:900;font-stretch:78%;text-transform:uppercase;font-size:92px;line-height:.95;white-space:nowrap;overflow:hidden;margin-right:180px}
+.jp{font-weight:700;font-size:34px;margin-top:12px;margin-right:180px}
+
+.row{display:flex;align-items:baseline;gap:18px;border-top:5px solid var(--k);padding:16px 0 14px;opacity:0;transform:translateX(-30px);transition:all .45s}
+.info .row{opacity:1;transform:none}
+.row .k{flex:none;width:210px;font-family:"Archivo";font-weight:900;letter-spacing:.1em;font-size:22px}
+.row .v{font-family:"Archivo";font-weight:800;font-size:40px;line-height:1.15}.row .v small{display:block;font-family:inherit;font-weight:500;font-size:25px}
+.pdog{position:absolute;right:52px;top:236px;width:150px;height:150px;opacity:0;transition:opacity .4s}.info .pdog{opacity:1}
+/* 出だしの合図：黄色い幕に犬が出て「Pick #001.」、幕が上がって映像が見える */
+.ident{position:absolute;inset:0;background:var(--y);z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;transform:translateY(-101%);transition:transform .55s cubic-bezier(.7,0,.2,1)}
+.ident.on{transform:none;transition:none}
+.ident [data-dog]{width:420px;height:420px}.ident.on [data-dog]{animation:up .5s cubic-bezier(.2,1.3,.3,1)}@keyframes up{from{transform:translateY(500px)}}
+.ident .bubble{font-size:86px;padding:18px 44px;font-weight:900}.ident .bubble::before{left:50%;top:-26px;margin-left:-14px;border:14px solid transparent;border-bottom-color:var(--k);border-top:0}
+.ident.on .bubble{animation:pop .4s .35s both cubic-bezier(.2,1.3,.3,1)}
+.ident .wm{font-family:"Archivo";font-weight:900;font-stretch:78%;font-size:54px}
+.outro{position:absolute;inset:0;background:var(--y);z-index:4;padding:250px 170px 0 60px;transform:translateY(101%);transition:transform .6s cubic-bezier(.7,0,.2,1)}
+.outro.on{transform:none}
+.outro .h{font-family:"Archivo";font-weight:900;letter-spacing:.14em;font-size:30px}
+.outro .a{font-family:"Archivo";font-weight:900;font-stretch:78%;text-transform:uppercase;font-size:96px;line-height:.95;margin-top:14px}
+.outro .s{font-weight:700;font-size:36px;margin-top:12px}
+.outro ul{list-style:none;margin-top:30px}.outro li{border-top:5px solid var(--k);padding:16px 0;font-family:"Archivo";font-weight:800;font-size:38px}
+.outro li b{display:block;font-weight:900;letter-spacing:.1em;font-size:22px}
+.outro .r{margin-top:26px;font-family:"Archivo";font-weight:700;font-size:26px;line-height:1.4}.outro .r small{display:block;font-family:inherit;font-size:22px}
+.outro .t{display:flex;gap:26px;align-items:flex-start;margin-top:40px}.outro .t [data-dog]{width:130px;height:130px;flex:none}.outro .t .bubble{font-size:40px;flex:1}.outro .t .bubble small{font-size:25px}
+.outro .np{display:inline-block;margin-top:30px;border:6px solid var(--k);border-radius:14px;padding:6px 18px;font-family:"Archivo";font-weight:900;letter-spacing:.1em;font-size:28px}
+.g{position:absolute;background:#ff3b3b55;border:3px dashed #ff3b3b;display:none;color:#fff;font:700 30px sans-serif;align-items:center;justify-content:center;z-index:6}.guide .g{display:flex}
+.hint{position:fixed;left:0;right:0;bottom:4px;text-align:center;font:13px sans-serif;z-index:9;display:none}
+.hint button,.hint a{font:700 15px sans-serif;background:#f7c531;color:#161412;border:0;border-radius:8px;padding:6px 14px;cursor:pointer;margin:0 4px;text-decoration:none}
+</style></head><body>
+<div class="hint"><button id="pv">◀ 前の曲</button><button id="nx">次の曲 ▶</button><button onclick="stage.classList.toggle('guide')">置けない範囲</button><a id="lg">長尺</a></div>
+<div id="stage">
+<div class="win"><iframe id="mv" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div class="subt">English subtitles go here<small>歌詞の英語字幕（ご本人の了承をいただけた場合）</small></div>
+<div class="tag"><span id="tagn"></span><small id="tags"></small></div>
+<div class="lab"><span class="onair"><i></i>ON AIR <span data-vu></span></span><span class="wm">INDIEDOG JAPAN</span></div>
+<div class="talk"><span data-dog></span><div class="bubble" id="bub"></div></div>
+<span class="pdog" data-dog></span>
+<div class="panel"><div class="ro" id="ro"></div><div class="jp" id="jp"></div></div><div class="rows" id="rows"></div>
+<div class="outro" id="outro"><div class="h">MUSIC &amp; VIDEO BY</div><div class="a" id="oa"></div><div class="s" id="os"></div><ul id="ol"></ul>
+<div class="r">All rights to the music and video belong to the artist.<small>音楽と映像の権利は、すべてアーティスト本人にあります。</small></div>
+<div class="t"><span data-dog></span><div class="bubble" id="ob"></div></div><div class="np">NO PAID PICKS</div></div>
+<div class="ident" id="ident"><div class="bubble" id="ib"></div><span data-dog></span><div class="wm">INDIEDOG JAPAN</div></div>
+<div class="g" style="left:0;top:0;width:1080px;height:211px">上：何も置かない</div><div class="g" style="left:0;top:1594px;width:1080px;height:326px">説明文：何も置かない</div><div class="g" style="left:928px;top:900px;width:152px;height:694px;writing-mode:vertical-rl">ボタン列</div>
+</div>
+<script src="data.js"></script><script src="common.js"></script>
+<script>
+const d=S[IX];
+tagn.textContent=nm(d);tags.textContent=sub(d);ro.textContent=nm(d);jp.textContent=sub(d);ib.textContent='Today\'s pick.';oa.textContent=nm(d);os.textContent=sub(d);const cr=d.credit;ol.innerHTML='<li><b>OFFICIAL MV</b>YouTube: '+cr.yt+'</li>'+(cr.ig?'<li><b>INSTAGRAM</b>'+cr.ig+'</li>':'')+(cr.x?'<li><b>X</b>'+cr.x+'</li>':'');
+mv.src='https://www.youtube.com/embed/'+d.vid+'?autoplay=1&rel=0&playsinline=1&controls=0';
+if(ED){document.querySelector('.hint').style.display='block';const go=k=>location.search='?edit=1&a='+((IX+k+S.length)%S.length+1);pv.onclick=()=>go(-1);nx.onclick=()=>go(1);lg.href='index.html?edit=1&a='+(IX+1);addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)})}
+function rows(list){rows_.innerHTML=list.map((f,i)=>'<div class="row" style="transition-delay:'+(.35+i*.18)+'s"><span class="k">'+f.k+'</span><span class="v">'+f.en+'<small>'+f.jp+'</small></span></div>').join('')}
+const rows_=document.getElementById('rows');
+const mode=(info,lyr)=>{stage.classList.toggle('info',info);stage.classList.toggle('lyr',!!lyr)};
+const sy=i=>{const c=d.says[i%d.says.length];say(bub,c.en,c.jp)};
+// 60秒の流れ：[秒, すること]
+const T=[
+ [0,()=>{mode(false);outro.classList.remove('on');ident.classList.add('on');bub.innerHTML=''}],
+ [1.1,()=>{ident.classList.remove('on')}],
+ [1.7,()=>sy(0)],
+ [13,()=>{rows(d.info.slice(0,3));mode(true)}],
+ [25,()=>{mode(false,true);sy(1)}],
+ [33,()=>sy(2)],
+ [41,()=>{rows(d.info.slice(3));mode(true)}],
+ [50,()=>{mode(false);say(bub,'Like it? The full video is on their channel.','気に入った？フルは本人のチャンネルで見てね。')}],
+ [54,()=>{outro.classList.add('on');say(ob,'Go follow them first. Then follow me. Woof.','まずは本人をフォローしてね。そのあと、ぼくも。')}],
+];
+function run(){T.forEach(([t,f])=>setTimeout(f,t*1000));setTimeout(run,60000)}
+const at=parseFloat(Q.get('t'));if(at>=0){T.filter(x=>x[0]<=at).forEach(x=>x[1]())}else run();
+function fit(){const k=Math.min(innerWidth/1080,(innerHeight-(ED?44:0))/1920);stage.style.transform='scale('+k+')';stage.style.left=(innerWidth-1080*k)/2+'px';stage.style.top='0px'}
+addEventListener('resize',fit);fit();shrink(ro);
+</script></body></html>
