@@ -7,9 +7,9 @@
    流れ：①出だしの合図（犬）→ ②映像を大きく＋犬の一言 → ③映像が横長に縮み、情報の一覧 → ④映像を大きく＋字幕＋犬 → ⑤情報の続き → ⑥締め */
 #stage{width:1080px;height:1920px;position:absolute;transform-origin:0 0;background:var(--y);overflow:hidden}
 .win{position:absolute;left:40px;top:216px;width:1000px;height:1010px;border:12px solid var(--k);background:var(--k);overflow:hidden;transition:height .7s cubic-bezier(.6,0,.2,1),top .7s cubic-bezier(.6,0,.2,1)}
-.win iframe{position:absolute;top:0;left:50%;height:100%;aspect-ratio:16/9;transform:translateX(-50%);border:0;animation:drift 14s ease-in-out infinite alternate}
+.win iframe,.win img{position:absolute;top:0;left:50%;height:100%;aspect-ratio:16/9;transform:translateX(-50%);border:0;animation:drift 14s ease-in-out infinite alternate}
 @keyframes drift{from{transform:translateX(-50%) scale(1)}to{transform:translateX(-47%) scale(1.1)}}
-.info .win{top:452px;height:563px}.info .win iframe{animation:none}
+.info .win{top:452px;height:563px}.info .win iframe,.info .win img{animation:none}
 .tag{position:absolute;left:76px;top:252px;background:var(--y);border:8px solid var(--k);border-radius:20px;padding:10px 20px;font-family:"Archivo";font-weight:900;font-size:36px;max-width:780px;transition:opacity .3s}
 .tag small{display:block;font-family:inherit;font-weight:700;font-size:24px}
 .subt{position:absolute;left:150px;right:150px;top:1080px;text-align:center;font-family:"Archivo";font-weight:800;font-size:40px;line-height:1.2;color:#fff;text-shadow:0 3px 0 #000,0 0 14px #000;opacity:0;transition:opacity .4s}
@@ -75,7 +75,10 @@
 <script>
 const d=S[IX];
 tagn.textContent=nm(d);tags.textContent=sub(d);ro.textContent=nm(d);jp.textContent=sub(d);ib.textContent='Today\'s pick.';oa.textContent=nm(d);os.textContent=sub(d);const cr=d.credit;ol.innerHTML='<li><b>OFFICIAL MV</b>YouTube: '+cr.yt+'</li>'+(cr.ig?'<li><b>INSTAGRAM</b>'+cr.ig+'</li>':'')+(cr.x?'<li><b>X</b>'+cr.x+'</li>':'');
-mv.src='https://www.youtube.com/embed/'+d.vid+'?autoplay=1&rel=0&playsinline=1&controls=0';
+// render=1：動画にするとき用。プレーヤーの代わりに、受け取った素材のコマを入れる <img> を置く（作る側が1コマずつ差し替える）
+const RENDER=Q.get('render')==='1';
+if(RENDER){mv.outerHTML='<img id="mv" alt="">';document.querySelector('.subt').style.display='none'}
+else mv.src='https://www.youtube.com/embed/'+d.vid+'?autoplay=1&rel=0&playsinline=1&controls=0';
 if(ED){document.querySelector('.hint').style.display='block';const go=k=>location.search='?edit=1&a='+((IX+k+S.length)%S.length+1);pv.onclick=()=>go(-1);nx.onclick=()=>go(1);lg.href='index.html?edit=1&a='+(IX+1);addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)})}
 function rows(list){rows_.innerHTML=list.map((f,i)=>'<div class="row" style="transition-delay:'+(.35+i*.18)+'s"><span class="k">'+f.k+'</span><span class="v">'+f.en+'<small>'+f.jp+'</small></span></div>').join('')}
 const rows_=document.getElementById('rows');
@@ -94,7 +97,8 @@ const T=[
  [54,()=>{outro.classList.add('on');say(ob,'Go follow them first. Then follow me. Woof.','まずは本人をフォローしてね。そのあと、ぼくも。')}],
 ];
 function run(){T.forEach(([t,f])=>setTimeout(f,t*1000));setTimeout(run,60000)}
-const at=parseFloat(Q.get('t'));if(at>=0){T.filter(x=>x[0]<=at).forEach(x=>x[1]())}else run();
-function fit(){const k=Math.min(innerWidth/1080,(innerHeight-(ED?44:0))/1920);stage.style.transform='scale('+k+')';stage.style.left=(innerWidth-1080*k)/2+'px';stage.style.top='0px'}
+const at=parseFloat(Q.get('t'));if(at>=0){T.filter(x=>x[0]<=at).forEach(x=>x[1]())}else if(!RENDER)run();
+window.__start=run; // render=1 のときは、作る側が時計を止めてから始める
+function fit(){const k=RENDER?1:Math.min(innerWidth/1080,(innerHeight-(ED?44:0))/1920);stage.style.transform='scale('+k+')';stage.style.left=(innerWidth-1080*k)/2+'px';stage.style.top='0px'}
 addEventListener('resize',fit);fit();shrink(ro);
 </script></body></html>
