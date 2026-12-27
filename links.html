@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INDIEDOG JAPAN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@78..100,600..900&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout: one narrow column, centered; one visual world (yellow ground), so a single theme by choice */
+  --y:#f7c531; --k:#161412; --c:#fffaf0; --r:#e8452c;
+  --en:"Archivo","Noto Sans JP",system-ui,sans-serif; --jp:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--y);color:var(--k);font-family:var(--en);line-height:1.5;min-height:100%}
+main{max-width:460px;margin:0 auto;padding:44px 20px 56px;display:flex;flex-direction:column;align-items:center;gap:22px}
+.dog{width:132px;height:132px}
+h1{margin:0;font-weight:900;font-stretch:78%;font-size:56px;line-height:.9;letter-spacing:-.01em;text-align:center}
+h1 span{display:inline-block;font-size:17px;font-stretch:100%;letter-spacing:.3em;background:var(--k);color:var(--y);padding:4px 8px 4px 14px;border-radius:5px;margin-top:10px}
+.tag{margin:0;text-align:center;font-weight:800;font-size:19px;line-height:1.3}
+.tag small{display:block;font-family:var(--jp);font-weight:700;font-size:14px;margin-top:6px}
+.slot{display:inline-flex;align-items:center;gap:9px;font-weight:900;font-size:13px;letter-spacing:.14em;border:3px solid var(--k);border-radius:999px;padding:5px 14px}
+.slot::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--r)}
+nav{display:flex;flex-direction:column;gap:12px;width:100%;margin-top:6px}
+a.btn{display:block;background:var(--k);color:var(--y);text-decoration:none;border-radius:14px;padding:15px 20px;font-weight:900;font-size:18px;transition:transform .12s ease}
+a.btn small{display:block;font-family:var(--jp);font-weight:500;font-size:13px;color:var(--c);opacity:.85;margin-top:2px}
+a.btn:hover{transform:translateY(-2px)}
+a.btn:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+a.btn.line{background:transparent;color:var(--k);border:3px solid var(--k)}
+a.btn.line small{color:var(--k)}
+footer{font-weight:700;font-size:13px;text-align:center;margin-top:10px}
+footer span{display:block;font-family:var(--jp);font-weight:500;font-size:12px;margin-top:2px}
+@media (prefers-reduced-motion: reduce){a.btn{transition:none}a.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<main>
+  <svg class="dog" viewBox="0 0 100 100" role="img" aria-label="INDIEDOG, the dog who picks the songs">
+    <path d="M24 46 L22 8 L48 29 Z" fill="#161412"/><path d="M76 46 L78 8 L52 29 Z" fill="#161412"/>
+    <rect x="24" y="26" width="52" height="56" rx="22" fill="#fffaf0" stroke="#161412" stroke-width="5"/>
+    <ellipse cx="50" cy="63" rx="7" ry="5" fill="#161412"/>
+    <circle cx="40" cy="50" r="4.5" fill="#161412"/><circle cx="60" cy="50" r="4.5" fill="#161412"/>
+    <path d="M50 68 v6" stroke="#161412" stroke-width="4" stroke-linecap="round"/>
+  </svg>
+  <h1>INDIE<br>DOG<br><span>JAPAN</span></h1>
+  <p class="tag">Japan's indie underdogs. For the world.<small>日本のインディーズを、世界に向けて1曲ずつ。2027年1月スタート。</small></p>
+  <span class="slot">SUN 20:00 JST</span>
+
+  <nav aria-label="Links">
+    <a class="btn" href="https://www.youtube.com/@indiedogjapan">YouTube<small>作業しながら流せる、インディーズのまとめ（長尺）</small></a>
+    <a class="btn" href="https://www.youtube.com/playlist?list=PLbnCXjZfvGNE">Playlist<small>公式MVをまとめて聴く</small></a>
+    <a class="btn" href="https://www.instagram.com/indiedogjapan/">Instagram</a>
+    <a class="btn" href="https://x.com/indiedogjapan">X</a>
+    <a class="btn line" href="https://indiedogjapan.github.io/preview/about.html">About<small>このチャンネルについて・約束</small></a>
+    <a class="btn line" href="https://docs.google.com/forms/d/e/1FAIpQLSdftwCILTYBLz4CEYiTEX7gnZOSA2QqLzAcLcU8d2PI-qc5_A/viewform">For artists<small>アーティストの方へ：紹介の応募・MVの使用の許可</small></a>
+    <a class="btn line" href="https://www.instagram.com/indiedogjapan/">Contact / Takedown<small>削除・訂正・お問い合わせは Instagram か X の DM へ（@indiedogjapan）</small></a>
+  </nav>
+
+  <footer>We always credit the artist. No paid picks.<span>必ずアーティストの出典を入れます。お金は一切いただいていません。</span><span style="margin-top:8px">掲載の取り下げや内容の訂正は、ご連絡をいただいてから24時間以内に対応します。<br>We remove or correct a post within 24 hours of your request.</span></footer>
+</main>
+</body>
+</html>
