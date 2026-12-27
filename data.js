@@ -45,6 +45,10 @@ const S=[
     "jp": "ねえ、キアロスノウって知ってる？福岡の男女ツインボーカルだよ。"
    },
    {
+    "en": "Listen to that guitar. The power, and the skill behind it.",
+    "jp": "このギターを聴いて。迫力がすごいし、技術も確か。"
+   },
+   {
     "en": "They only formed in May 2026. This is already their second single.",
     "jp": "結成は2026年5月。なのに、これがもう2枚目のシングルなんだ。"
    },
@@ -162,6 +166,10 @@ const S=[
     "jp": "東京の aoni。自分たちのことを「Geek boys」って呼んでるんだ。"
    },
    {
+    "en": "Watch the singer's face in the chorus. You can see every word is felt.",
+    "jp": "サビを歌うときの表情を見て。気持ちが、そのまま乗ってる。"
+   },
+   {
     "en": "You know what? This is their first release in about two and a half years.",
     "jp": "実はこれ、約2年半ぶりの新作なんだよ。"
    },
@@ -220,6 +228,10 @@ const S=[
     "jp": "これ聴いて。mM7th は自分たちの音を「パッチワークポップ」って呼んでる。"
    },
    {
+    "en": "The melody is so well made. And that voice. Honestly, I was floored.",
+    "jp": "メロディーのセンスがいい。それに、この声と歌のうまさ。正直、驚いた。"
+   },
+   {
     "en": "Four people, no bass player. And two of them also play drums.",
     "jp": "4人組で、ベースがいない。しかも2人がドラムも叩くんだ。"
    },
@@ -275,6 +287,10 @@ const S=[
    {
     "en": "You haven't heard this yet. ghost girl in my bed. Their debut single.",
     "jp": "これ、まだ聴いてないでしょ。ghost girl in my bed のデビューシングル。"
+   },
+   {
+    "en": "It doesn't sound like Japan, in the best way. One for a night drive, alone.",
+    "jp": "いい意味で、日本っぽくない。夜、ひとりのドライブで聴きたい曲。"
    },
    {
     "en": "They describe themselves in two words: \"tokyo shoegaze.\"",
