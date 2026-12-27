@@ -37,6 +37,8 @@ const D=[{"v":"zghaihcRsYs","a":"voyager","s":"planet","g":"インディーロ�
 const FORM={url:'https://docs.google.com/forms/d/e/1FAIpQLSfN7xcrxgnHZHoPkDhc9X-wg1jhxMxBsuzFR-9O8LwH-TsL1w/formResponse',v:'entry.213917126',a:'entry.913992644',r:'entry.1849329076',c:'entry.1076386949'};
 // ほかの端末で評価が済んだ曲の番号（評価の中身は入っていない）。これを読んで、続きから出す
 const DONE_CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vQ0CJodgWsFlBmIcpT4iDscyaAcW3vOrZ5baNQ4Mnk5b4M2W3XYus_AGWPFonporGgzak3W7hSVoFOA/pub?gid=237356933&single=true&output=csv';
+// 合言葉（?k=…）：陽太さんのリンクにだけ付いている。これが無い人の評価は保存されない（ページの中には書かない）
+let K='';try{K=new URLSearchParams(location.search).get('k')||localStorage.getItem('idg-k')||'';if(K)localStorage.setItem('idg-k',K)}catch(e){}
 const KEY='idg-listen-v1';let R={};try{R=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(R))}catch(e){}};
 const $=id=>document.getElementById(id);const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -44,11 +46,11 @@ let filter='todo',i=0;
 let ELSE=new Set();
 const F={todo:['まだ',d=>R[d.v]?R[d.v].r==='later':!ELSE.has(d.v)],ok:['いい',d=>R[d.v]&&R[d.v].r==='ok'],ng:['合わない',d=>R[d.v]&&R[d.v].r==='ng']};
 const list=()=>D.filter(F[filter][1]);
-function post(d){if(!FORM)return;const x=R[d.v],b=new URLSearchParams();b.set(FORM.v,d.v);b.set(FORM.a,d.a+'「'+d.s+'」');b.set(FORM.r,x.r);b.set(FORM.c,x.c||'');fetch(FORM.url,{method:'POST',mode:'no-cors',body:b}).catch(()=>{})}
+function post(d){if(!FORM||!K)return;const x=R[d.v],b=new URLSearchParams();b.set(FORM.v,d.v);b.set(FORM.a,d.a+'「'+d.s+'」');b.set(FORM.r,x.r+'|'+K);b.set(FORM.c,x.c||'');fetch(FORM.url,{method:'POST',mode:'no-cors',body:b}).catch(()=>{})}
 function draw(){
   const L=list(),rated=D.filter(d=>(R[d.v]&&R[d.v].r!=='later')||(!R[d.v]&&ELSE.has(d.v))).length,ok=D.filter(F.ok[1]).length;
-  $('cnt').textContent=rated+' / '+D.length+' 曲';$('pg').style.width=(rated/D.length*100)+'%';$('sum').textContent=FORM?'押すと自動で保存されます':'いい '+ok+' 曲';
-  $('send').hidden=!!FORM;
+  $('cnt').textContent=rated+' / '+D.length+' 曲';$('pg').style.width=(rated/D.length*100)+'%';$('sum').textContent=(FORM&&K)?'押すと自動で保存されます':'このリンクでは保存されません';
+  $('send').hidden=true;
   $('tabs').replaceChildren(...Object.entries(F).map(([k,[t,f]])=>{const b=el('button',k===filter?'on':'',t+' '+D.filter(f).length);b.onclick=()=>{filter=k;i=0;draw()};return b}));
   const card=$('card');
   if(!L.length){card.replaceChildren(el('p','done',filter==='todo'?'ぜんぶ聴き終わりました。':'ここには、まだ曲がありません。'));return}
