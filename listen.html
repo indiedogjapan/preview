@@ -40,7 +40,12 @@ const DONE_CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vQ0CJodgWsFlBmIc
 // 合言葉（?k=…）：陽太さんのリンクにだけ付いている。これが無い人の評価は保存されない（ページの中には書かない）
 let K='';try{K=new URLSearchParams(location.search).get('k')||localStorage.getItem('idg-k')||'';if(K)localStorage.setItem('idg-k',K)}catch(e){}
 const KEY='idg-listen-v1';let R={};try{R=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(R))}catch(e){}};
+// 端末に保存できない開き方でも消えないよう、評価を URL の # の後ろにも持つ（# の後ろはサーバーに送られない）。ボードのリンクにも、それまでの評価が付いてくる
+const enc=o=>{let s='';for(const c of new TextEncoder().encode(JSON.stringify(o)))s+=String.fromCharCode(c);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const dec=s=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));
+try{const m=location.hash.match(/^#s=(.+)$/);if(m){const H=dec(m[1]);for(const v in H)if(!R[v]||(H[v].t||0)>(R[v].t||0))R[v]=H[v]}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(R))}catch(e){}try{location.replace('#s='+enc(R))}catch(e){}};
+if(Object.keys(R).length)save();
 const $=id=>document.getElementById(id);const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 let filter='todo',i=0;
 let ELSE=new Set();
