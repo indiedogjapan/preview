@@ -14,7 +14,7 @@ main{max-width:640px;margin:0 auto;padding:12px 14px 110px}
 .pl iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 h1{font-size:24px;font-weight:900;line-height:1.2;margin-top:12px}
 .song{font-weight:700;font-size:17px}.meta{font-size:13px;margin-top:4px}
-.btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}
+.btns{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
 .btns button{font:inherit;font-weight:900;font-size:20px;min-height:64px;border-radius:14px;border:4px solid var(--k);background:var(--c);color:var(--k)}
 .btns button.on{background:var(--k);color:var(--y)}.btns small{display:block;font-size:11px;font-weight:700}
 textarea{width:100%;font:inherit;font-size:16px;border:4px solid var(--k);border-radius:12px;padding:10px;margin-top:10px;min-height:64px;background:var(--c);color:var(--k)}
@@ -44,7 +44,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(R))}catch(e){}};
 const $=id=>document.getElementById(id);const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 let filter='todo',i=0;
 let ELSE=new Set();
-const F={todo:['まだ',d=>R[d.v]?R[d.v].r==='later':!ELSE.has(d.v)],ok:['いい',d=>R[d.v]&&R[d.v].r==='ok'],ng:['合わない',d=>R[d.v]&&R[d.v].r==='ng']};
+const F={todo:['まだ',d=>R[d.v]?R[d.v].r==='later':!ELSE.has(d.v)],ok:['○ いい',d=>R[d.v]&&R[d.v].r==='ok'],mid:['△ 一応聞く',d=>R[d.v]&&R[d.v].r==='mid'],ng:['× 合わない',d=>R[d.v]&&R[d.v].r==='ng']};
 const list=()=>D.filter(F[filter][1]);
 function post(d){if(!FORM||!K)return;const x=R[d.v],b=new URLSearchParams();b.set(FORM.v,d.v);b.set(FORM.a,d.a+'「'+d.s+'」');b.set(FORM.r,x.r+'|'+K);b.set(FORM.c,x.c||'');fetch(FORM.url,{method:'POST',mode:'no-cors',body:b}).catch(()=>{})}
 function draw(){
@@ -56,10 +56,10 @@ function draw(){
   if(!L.length){card.replaceChildren(el('p','done',filter==='todo'?'ぜんぶ聴き終わりました。':'ここには、まだ曲がありません。'));return}
   i=Math.max(0,Math.min(i,L.length-1));const d=L[i],x=R[d.v]||{};
   const pl=el('div','pl'),fr=document.createElement('iframe');fr.src='https://www.youtube.com/embed/'+encodeURIComponent(d.v)+'?autoplay=1&playsinline=1&rel=0';fr.allow='autoplay; encrypted-media';fr.allowFullscreen=true;fr.referrerPolicy='strict-origin-when-cross-origin';pl.append(fr);
-  const bs=el('div','btns'),ta=el('textarea'),nx=el('button','next','保存して次へ');ta.placeholder='良かった所を一言（走り書きでOK。空でもよい）';ta.value=x.c||'';let cur=x.r||'';
-  const set=go=>{if(!cur)return;R[d.v]={r:cur,c:ta.value.trim(),t:Date.now()};save();post(d);if(go){if(filter!=='todo'||cur==='later')i++;draw()}};
-  const mk=(r,t,s)=>{const b=el('button',cur===r?'on':'');b.append(t,el('small',null,s));b.onclick=()=>{cur=r;for(const z of bs.children)z.className='';b.className='on';if(r==='ok')ta.focus();else set(true)};return b};
-  bs.append(mk('ng','×','合わない'),mk('later','→','あとで'),mk('ok','○','いい'));
+  const bs=el('div','btns'),ta=el('textarea'),nx=el('button','next','保存して次へ');const PH='良かった所を一言（走り書きでOK。空でもよい）';ta.placeholder=PH;ta.value=x.c||'';let cur=x.r||'';
+  const set=go=>{if(!cur)return;R[d.v]={r:cur,c:ta.value.trim(),t:Date.now()};save();post(d);if(go){if(list().includes(d))i++;draw()}};
+  const mk=(r,t,s)=>{const b=el('button',cur===r?'on':'');b.append(t,el('small',null,s));b.onclick=()=>{cur=r;for(const z of bs.children)z.className='';b.className='on';if(r==='ok'||r==='mid'){ta.placeholder=r==='mid'?'良かった所があれば一言（空でもよい）':PH;ta.focus()}else set(true)};return b};
+  bs.append(mk('ng','×','合わない'),mk('later','→','あとで'),mk('mid','△','一応聞く'),mk('ok','○','いい'));
   nx.onclick=()=>{if(!cur)cur='ok';set(true)};
   const nav=el('div','nav'),pv=el('button',null,'← 前の曲'),sk=el('button',null,'次の曲 →');pv.onclick=()=>{i--;draw()};sk.onclick=()=>{i++;draw()};nav.append(pv,el('span',null,(i+1)+' / '+L.length),sk);
   card.replaceChildren(pl,el('h1',null,d.a),el('div','song','「'+d.s+'」'),el('div','meta',[d.g,d.p].filter(Boolean).join(' ・ ')),bs,ta,nx,nav);
