@@ -89,10 +89,10 @@ const T=[
  [0,()=>{mode(false);outro.classList.remove('on');ident.classList.add('on');bub.innerHTML=''}],
  [1.1,()=>{ident.classList.remove('on')}],
  [1.7,()=>sy(0)],
- [13,()=>{rows(d.info.slice(0,3));mode(true)}],
+ [13,()=>{rows(d.info.slice(0,Math.ceil(d.info.length/2)));mode(true)}],
  [25,()=>{mode(false,true);sy(1)}],
  [33,()=>sy(2)],
- [41,()=>{rows(d.info.slice(3));mode(true)}],
+ [41,()=>{rows(d.info.slice(Math.ceil(d.info.length/2)));mode(true)}],
  [50,()=>{mode(false);say(bub,'Like it? The full video is on their channel.','気に入った？フルは本人のチャンネルで見てね。')}],
  [54,()=>{outro.classList.add('on');say(ob,'Go follow them first. Then follow me. Woof.','まずは本人をフォローしてね。そのあと、ぼくも。')}],
 ];

@@ -305,5 +305,274 @@ const S=[
    "yt": "ghost girl in my bed",
    "ig": "@ghostgirlinmybed"
   }
+ },
+ {
+  "no": 6,
+  "band": "知る人ぞ知る",
+  "artist": "Lucia",
+  "artistRomaji": "",
+  "song": "imitation and truth",
+  "vid": "LW_GtvjjiEM",
+  "info": [
+   {
+    "k": "BASED IN",
+    "en": "Kansai, Japan",
+    "jp": "関西を中心に活動"
+   },
+   {
+    "k": "FORMED",
+    "en": "2016",
+    "jp": "2016年結成"
+   },
+   {
+    "k": "GENRE",
+    "en": "Alternative rock",
+    "jp": "オルタナティブロック"
+   },
+   {
+    "k": "LINE-UP",
+    "en": "Four-piece",
+    "jp": "4人組"
+   },
+   {
+    "k": "THEIR WORDS",
+    "en": "\"To be something for someone\"",
+    "jp": "「誰かの何かになりたい」"
+   },
+   {
+    "k": "EARLY DAYS",
+    "en": "Opened for Hitoki (Kuroyume)",
+    "jp": "人時（黒夢）のライブのサポートアクト"
+   }
+  ],
+  "says": [
+   {
+    "en": "Meet Lucia, a rock band from the Kansai area, around since 2016.",
+    "jp": "Lucia を紹介するね。関西を中心に、2016年から続くロックバンドだよ。"
+   },
+   {
+    "en": "It takes me back to the rock bands of 90s and 2000s Japan. I love that air.",
+    "jp": "平成のロックバンドを思い出すような空気。これ、惹かれるなあ。"
+   },
+   {
+    "en": "They started with one wish: to be something for someone.",
+    "jp": "始まりは「誰かの何かになりたい」という、ひとつの思いなんだって。"
+   }
+  ],
+  "credit": {
+   "yt": "Lucia",
+   "x": "@lucia_m_h_m_c",
+   "ig": "@lucia.m.h.m.c"
+  }
+ },
+ {
+  "no": 7,
+  "band": "知る人ぞ知る",
+  "artist": "鬱晩夏",
+  "artistRomaji": "UTSUBANKA",
+  "song": "Cactusに散る雨、驟雨となりて。",
+  "vid": "jknf-RfvW-k",
+  "info": [
+   {
+    "k": "BASED IN",
+    "en": "Tokyo, Japan",
+    "jp": "東京"
+   },
+   {
+    "k": "GENRE",
+    "en": "Alternative",
+    "jp": "オルタナティブ"
+   },
+   {
+    "k": "THEIR WORDS",
+    "en": "\"Summer Rock Music from Tokyo\"",
+    "jp": "チャンネルの自己紹介より"
+   },
+   {
+    "k": "ALBUM",
+    "en": "\"SEACIDE\"",
+    "jp": "アルバム『SEACIDE』"
+   },
+   {
+    "k": "RELEASED",
+    "en": "November 8, 2026",
+    "jp": "2026年11月8日"
+   },
+   {
+    "k": "THIS SONG",
+    "en": "Track 6 of 9",
+    "jp": "全9曲の6曲目"
+   }
+  ],
+  "says": [
+   {
+    "en": "This is UTSUBANKA. They call it \"Summer Rock Music from Tokyo.\"",
+    "jp": "鬱晩夏だよ。自分たちの音楽を「Summer Rock Music from Tokyo」って呼んでる。"
+   },
+   {
+    "en": "They've built a world that's all their own. I got pulled right in.",
+    "jp": "ほかにない、独自の世界観。すっと引き込まれちゃった。"
+   },
+   {
+    "en": "This one is track six on their album SEACIDE. Go hear the other eight.",
+    "jp": "アルバム『SEACIDE』の6曲目。残りの8曲も聴いてみて。"
+   }
+  ],
+  "credit": {
+   "yt": "UTSUBANKA",
+   "ig": "@utsubanka"
+  }
+ },
+ {
+  "no": 8,
+  "band": "知る人ぞ知る",
+  "artist": "Shom",
+  "artistRomaji": "",
+  "song": "Ushimitsudoki dancing",
+  "vid": "DfPbZCQVlzU",
+  "info": [
+   {
+    "k": "BASED IN",
+    "en": "Osaka, Japan",
+    "jp": "大阪"
+   },
+   {
+    "k": "FORMED",
+    "en": "2022",
+    "jp": "2022年結成"
+   },
+   {
+    "k": "LINE-UP",
+    "en": "Four-piece, twin guitars",
+    "jp": "ツインギター、ベース、ドラム"
+   },
+   {
+    "k": "GENRE",
+    "en": "Instrumental",
+    "jp": "インスト"
+   },
+   {
+    "k": "ROOTS",
+    "en": "Jazz, funk, pop, rock",
+    "jp": "ジャズ・ファンク・ポップス・ロック"
+   },
+   {
+    "k": "FIRST ALBUM",
+    "en": "May 2024",
+    "jp": "1stアルバム『揺れについて』"
+   }
+  ],
+  "says": [
+   {
+    "en": "No singer here. Shom is a four-piece instrumental band from Osaka.",
+    "jp": "歌はないよ。Shom は、大阪の4人組インストバンド。"
+   },
+   {
+    "en": "They're chasing cool, all the way. And it feels so good to listen to.",
+    "jp": "かっこよさを、とことん追いかけてる。聴き心地が良すぎるんだ。"
+   },
+   {
+    "en": "Jazz, funk, pop and rock, all in one groove. Try to sit still.",
+    "jp": "ジャズもファンクもポップスもロックも、ひとつのグルーヴに。じっとしていられる？"
+   }
+  ],
+  "credit": {
+   "yt": "Shom",
+   "x": "@shom_official",
+   "ig": "@shom_official"
+  }
+ },
+ {
+  "no": 9,
+  "band": "知る人ぞ知る",
+  "artist": "ヴェロニカにさよなら。",
+  "artistRomaji": "Veronica ni Sayonara.",
+  "song": "白銀のつづき",
+  "vid": "OwoboUL4vaY",
+  "info": [
+   {
+    "k": "BASED IN",
+    "en": "Okayama, Japan",
+    "jp": "岡山"
+   },
+   {
+    "k": "LINE-UP",
+    "en": "Four-piece with keyboards",
+    "jp": "ギターボーカル、ベース、ドラム、キーボード"
+   },
+   {
+    "k": "GENRE",
+    "en": "\"Non-genre\"",
+    "jp": "自称「ノンジャンル」"
+   },
+   {
+    "k": "NEW SONG",
+    "en": "\"融解\"",
+    "jp": "新曲『融解』配信中"
+   }
+  ],
+  "says": [
+   {
+    "en": "From Okayama, a four-piece called Veronica ni Sayonara. \"Goodbye, Veronica.\"",
+    "jp": "岡山の4人組、ヴェロニカにさよなら。名前がもう、物語みたい。"
+   },
+   {
+    "en": "This song is so well made. It honestly surprised me.",
+    "jp": "この曲、完成度が高くて驚いた。"
+   },
+   {
+    "en": "Ask them their genre and they'll say \"non-genre.\" Fair enough.",
+    "jp": "ジャンルを聞くと「ノンジャンル」。なるほどね。"
+   }
+  ],
+  "credit": {
+   "yt": "ヴェロニカにさよなら。",
+   "x": "@Veronica_628_",
+   "ig": "@veronica_628_"
+  }
+ },
+ {
+  "no": 10,
+  "band": "知る人ぞ知る",
+  "artist": "ちびっ子にんげん",
+  "artistRomaji": "Chibikko Ningen",
+  "song": "すすき",
+  "vid": "ZuKz-IW0pis",
+  "info": [
+   {
+    "k": "BASED IN",
+    "en": "Hyogo, Japan",
+    "jp": "兵庫"
+   },
+   {
+    "k": "STARTED",
+    "en": "2025",
+    "jp": "2025年始動"
+   },
+   {
+    "k": "LINE-UP",
+    "en": "Three-piece",
+    "jp": "ギターボーカル、ベース、ドラムの3人組"
+   }
+  ],
+  "says": [
+   {
+    "en": "Three people from Hyogo. They only got going in 2025.",
+    "jp": "兵庫の3人組。始動は2025年だよ。"
+   },
+   {
+    "en": "It's raw, and that's part of the pull. I became a fan.",
+    "jp": "荒々しさも含めて魅力的。好きになっちゃった。"
+   },
+   {
+    "en": "Guitar, bass, drums. That's all they need.",
+    "jp": "ギターと、ベースと、ドラム。それだけで十分なんだ。"
+   }
+  ],
+  "credit": {
+   "yt": "ちびっ子にんげん",
+   "x": "@chibikkoningen",
+   "ig": "@chibikkoningen"
+  }
  }
 ];
