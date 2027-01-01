@@ -574,5 +574,239 @@ const S=[
    "x": "@chibikkoningen",
    "ig": "@chibikkoningen"
   }
+ },
+ {
+  "no": 11,
+  "band": "知る人ぞ知る",
+  "artist": "正岡子規",
+  "artistRomaji": "masaokashiki",
+  "song": "れんげ畑",
+  "vid": "2o6E-zcqNUI",
+  "info": [
+   {
+    "k": "FORMED",
+    "en": "2016, in a university music club",
+    "jp": "2016年、大学の軽音楽部で結成"
+   },
+   {
+    "k": "LINE-UP",
+    "en": "Four-piece",
+    "jp": "ボーカル、ギター、ベース、ドラムの4人"
+   },
+   {
+    "k": "ROOTS",
+    "en": "Music of the '60s to '80s",
+    "jp": "60〜80年代の音楽"
+   },
+   {
+    "k": "LATEST EP",
+    "en": "\"東京の風 E.P\"",
+    "jp": "2025年9月『東京の風 E.P』"
+   },
+   {
+    "k": "WORDS & MUSIC",
+    "en": "Riku Masuo (guitar)",
+    "jp": "作詞・作曲 増尾陸"
+   },
+   {
+    "k": "MV RELEASED",
+    "en": "October 24, 2026",
+    "jp": "2026年10月24日公開"
+   }
+  ],
+  "says": [
+   {
+    "en": "This is masaokashiki. They got together in a university music club, back in 2016.",
+    "jp": "正岡子規だよ。2016年に、大学の軽音楽部で始まったバンド。"
+   },
+   {
+    "en": "A little sad, but so peaceful. I'd take this one on a sunny Sunday morning walk.",
+    "jp": "少し切ないのに、おだやか。天気のいい日曜の朝、散歩しながら聴きたいな。"
+   },
+   {
+    "en": "The band took a break when the singer went traveling. The guitarist kept messaging until he came back.",
+    "jp": "ボーカルが旅に出て、活動をお休み。ギターがメッセージを送り続けて、戻ってきたんだって。"
+   }
+  ],
+  "credit": {
+   "yt": "正岡子規",
+   "ig": "@masaokashiki_band"
+  }
+ },
+ {
+  "no": 12,
+  "band": "知る人ぞ知る",
+  "artist": "RADIOCASTER",
+  "artistRomaji": "",
+  "song": "美しい骨",
+  "vid": "ktpnTX_amPE",
+  "info": [
+   {
+    "k": "BASED IN",
+    "en": "Tokyo, Japan",
+    "jp": "東京"
+   },
+   {
+    "k": "LINE-UP",
+    "en": "Four-piece",
+    "jp": "4人組"
+   },
+   {
+    "k": "GENRE",
+    "en": "Indie rock",
+    "jp": "インディーロック"
+   },
+   {
+    "k": "THEIR WORDS",
+    "en": "\"Raw noise, graceful melodies.\"",
+    "jp": "「轟音に宿る美しいメロディ。」"
+   },
+   {
+    "k": "DEBUT EP",
+    "en": "\"No light, (but) all bones roll\"",
+    "jp": "1st EP。この曲は全5曲の5曲目"
+   },
+   {
+    "k": "RELEASED",
+    "en": "September 4, 2026",
+    "jp": "2026年9月4日"
+   }
+  ],
+  "says": [
+   {
+    "en": "RADIOCASTER, four people from Tokyo. They call it \"fuzz-driven indie rock from Japan.\"",
+    "jp": "東京の4人組、RADIOCASTER。ファズの効いたインディーロックだよ。"
+   },
+   {
+    "en": "I love the world they've built in this song.",
+    "jp": "この曲がつくる世界観が、とてもいいんだ。"
+   },
+   {
+    "en": "The title means \"Beautiful Bones.\" It closes their debut EP.",
+    "jp": "英語の題は「Beautiful Bones」。最初のEPの、最後の曲だよ。"
+   }
+  ],
+  "credit": {
+   "yt": "RADIOCASTER",
+   "ig": "@radiocaster69"
+  }
+ },
+ {
+  "no": 13,
+  "band": "知る人ぞ知る",
+  "artist": "ハリネズミの休日",
+  "artistRomaji": "Harinezumi no Kyujitsu",
+  "song": "Canvas",
+  "vid": "XD02Wvv9lCk",
+  "info": [
+   {
+    "k": "BASED IN",
+    "en": "Kanazawa-Hakkei, Yokohama",
+    "jp": "横浜市・金沢八景"
+   },
+   {
+    "k": "STARTED",
+    "en": "September 9, 2023",
+    "jp": "2023年9月9日始動"
+   },
+   {
+    "k": "LINE-UP",
+    "en": "Four-piece",
+    "jp": "4ピース"
+   },
+   {
+    "k": "THEIR WORDS",
+    "en": "\"Drawing someone's story\"",
+    "jp": "「誰かの物語を描く」"
+   },
+   {
+    "k": "WORDS & MUSIC",
+    "en": "by the band",
+    "jp": "作詞 中村颯汰／作曲 角田陸悟"
+   },
+   {
+    "k": "MV RELEASED",
+    "en": "September 10, 2026",
+    "jp": "2026年9月10日公開"
+   }
+  ],
+  "says": [
+   {
+    "en": "Their name means \"a hedgehog's day off.\" Four people from Yokohama.",
+    "jp": "ハリネズミの休日。横浜の4人組だよ。いい名前だよね。"
+   },
+   {
+    "en": "It sounds simple, but the taste behind it shines. And that chorus feels so good.",
+    "jp": "飾らない音なのに、センスが光ってる。サビの聴き心地が、すごくいい。"
+   },
+   {
+    "en": "The singer who wrote these words directed the video, too.",
+    "jp": "歌詞を書いたボーカルが、MVの監督もしているよ。"
+   }
+  ],
+  "credit": {
+   "yt": "ハリネズミの休日",
+   "x": "@hari_9_official",
+   "ig": "@hari_9_official"
+  }
+ },
+ {
+  "no": 14,
+  "band": "知る人ぞ知る",
+  "artist": "SUPERNOW",
+  "artistRomaji": "",
+  "song": "GOING UNDERGROUND",
+  "vid": "U0zTWeWeYN0",
+  "info": [
+   {
+    "k": "BASED IN",
+    "en": "Sapporo, Japan",
+    "jp": "札幌"
+   },
+   {
+    "k": "FORMED",
+    "en": "2021",
+    "jp": "2021年結成"
+   },
+   {
+    "k": "LINE-UP",
+    "en": "Four-piece",
+    "jp": "ボーカル、ギター、ベース、ドラム"
+   },
+   {
+    "k": "GENRE",
+    "en": "Rock 'n' roll",
+    "jp": "ロックンロール"
+   },
+   {
+    "k": "LATEST EP",
+    "en": "\"Motorcycle Blues\"",
+    "jp": "全6曲のE.P.『Motorcycle Blues』"
+   },
+   {
+    "k": "RELEASED",
+    "en": "April 15, 2026",
+    "jp": "2026年4月15日"
+   }
+  ],
+  "says": [
+   {
+    "en": "From Sapporo, way up north. SUPERNOW plays rock 'n' roll.",
+    "jp": "北の街、札幌から。ロックンロールバンドのSUPERNOWだよ。"
+   },
+   {
+    "en": "So powerful. You can hear how much they pour into it.",
+    "jp": "とにかくパワフル。音楽に注いだ情熱が、伝わってくる。"
+   },
+   {
+    "en": "Their motto: \"to what comes after rock 'n' roll.\" Turn it up.",
+    "jp": "合言葉は「ロックンロールのその先へ」。音量を上げて聴いてね。"
+   }
+  ],
+  "credit": {
+   "yt": "SUPERNOW",
+   "x": "@SUPERNOW5",
+   "ig": "@supernowofficial"
+  }
  }
 ];
